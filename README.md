@@ -65,7 +65,7 @@ Nothing is live: no file changes until a script is run. A change in Outlook reac
 ## Requirements
 
 - **Windows (native, the path since 2026-10-18):** Python 3.12 + `pip install libpff-python` (win_amd64 wheel) in a `.venv`. Everything downstream (`4-`, `5-`, `6-`, `q.py`) is stdlib.
-- **WSL/Linux (the original path):** Python 3.10+ (stages 1–2 use the standard library only) + `readpst` from pst-utils: `sudo apt install -y pst-utils`. Do not run read-heavy jobs on a 20 GB PST inside WSL2 without a `.wslconfig` memory cap — see EXPERIENCE.
+- **WSL/Linux (the original path — retired 2026-11-10, do not use; kept as history):** Python 3.10+ (stages 1–2 use the standard library only) + `readpst` from pst-utils: `sudo apt install -y pst-utils`. Do not run read-heavy jobs on a 20 GB PST inside WSL2 without a `.wslconfig` memory cap — see EXPERIENCE.
 - Later phases (search index): `pip install` lines will be added here when they land
 
 ## Run
@@ -74,9 +74,11 @@ Nothing is live: no file changes until a script is run. A change in Outlook reac
 # Windows: PST -> JSONL in one step (read-only on the PST; it may live in Dropbox if Outlook is closed)
 .venv/Scripts/python 2-parse-pst.py maildata/<file>.pst [maildata/<file>.jsonl] [--limit N]
 
-# WSL/Linux: the two-step original
+# WSL/Linux: the two-step original — RETIRED 2026-11-10, history only, do not run
 ./1-convert.sh maildata/<file>.pst        # PST -> workdata/<file>/ (mbox per folder)
 ./2-parse.py   workdata/<file>            # -> workdata/<file>.jsonl
+
+# Downstream of the JSONL (any platform)
 ./embers.py    workdata/<file>.jsonl      # (dead — see PLAN Lifetimes) mechanical ember filter
 ./4-triage.py  workdata/<file>.jsonl      # LLM pass -> <file>-ledger.jsonl (worksheet), paid
 ./5-ledger.py  workdata/<file>.jsonl      # render <file>-ledger.md from worksheet + corpus, free

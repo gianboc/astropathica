@@ -19,7 +19,7 @@ Everything learned by running (numbers, pitfalls, what failed) is in `experience
 **Hard constraints (binding):**
 1. **Read-only, always.** No tool modifies or deletes an email. Everything runs on exported copies; the live mailbox is untouched.
 2. **Local only.** `maildata/`, `workdata/`, `db/` are gitignored. Push only when the repo holds no mail content.
-3. **No Outlook in the pipeline.** Outlook is the export button and the final drag, nothing more. Conversion is `readpst` in WSL or `2-parse-pst.py` (libpff) on Windows — the Windows path is the standard since 2026-10-18; everything downstream is Python. (Phase 6 will add an Outlook-COM reader for the monthly delta — that is the one planned exception.)
+3. **No Outlook in the pipeline.** Outlook is the export button and the final drag, nothing more. Conversion is `2-parse-pst.py` (libpff) on native Windows — the standard since 2026-10-18 and the only path since 2026-11-10, when the `readpst`-in-WSL route was retired; everything downstream is Python. (Phase 6 will add an Outlook-COM reader for the monthly delta — that is the one planned exception.)
 4. **Azure Graph is dead.** POLITO blocks user-level consent. Do not retry.
 
 **Reference doctrine (ratified 2026-08-20):** Outlook search is unreliable for Gianluca — a fact. So Outlook is *storage*, finding happens in a system we own.
