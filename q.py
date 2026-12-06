@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """grep-level finder over a JSONL: ./q.py file.jsonl word [word...]  (all words must appear, case-insens., in from/to/cc/subject/body)"""
 import json,sys,re
+sys.stdout.reconfigure(encoding='utf-8',errors='replace')  # a piped stdout on Windows defaults to cp1252
 R=[json.loads(l) for l in open(sys.argv[1],encoding='utf-8')]; W=[w.lower() for w in sys.argv[2:]]
 for r in sorted(R,key=lambda r:r['date']):
     hay=(r['from_name']+' '+r['from_email']+' '+' '.join(r['to']+r['cc'])+' '+r['subject']+' '+r['body']).lower()
