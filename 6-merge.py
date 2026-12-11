@@ -28,4 +28,5 @@ def main(out, srcs):
 
 if __name__ == '__main__':
     if len(sys.argv) < 3: sys.exit(__doc__)
+    if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')  # the summary line has an arrow; a piped Windows console is cp1252
     main(sys.argv[1], sys.argv[2:])
